@@ -1,0 +1,212 @@
+.carousel-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.carousel-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  perspective: 1000px;
+  margin: 0 auto;
+  gap: 100px;
+}
+
+.cup-item {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cup-item-current {
+  z-index: 3;
+  transform: translateX(-50%) scale(1);
+  cursor: grab;
+}
+
+.cup-item-current:active {
+  cursor: grabbing;
+}
+
+.cup-item-prev {
+  z-index: 1;
+  left: 50%;
+  transform: translateX(calc(-50% - 380px)) scale(0.7);
+  opacity: 0.6;
+  filter: blur(2px);
+}
+
+.cup-item-next {
+  z-index: 1;
+  left: 50%;
+  transform: translateX(calc(-50% + 380px)) scale(0.7);
+  opacity: 0.6;
+  filter: blur(2px);
+}
+
+.cup-image {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.3));
+  user-select: none;
+  pointer-events: none;
+}
+
+.cup-item-prev .cup-image,
+.cup-item-next .cup-image {
+  max-width: 280px;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+}
+
+.carousel-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-nav:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.carousel-nav:active:not(:disabled) {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.carousel-nav:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.carousel-nav-left {
+  left: -25px;
+}
+
+.carousel-nav-right {
+  right: -25px;
+}
+
+.carousel-dots {
+  display: flex;
+  gap: 12px;
+  margin-top: 2rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.carousel-dot:hover {
+  background: rgba(255, 255, 255, 0.5);
+  transform: scale(1.2);
+}
+
+.carousel-dot.active {
+  background: white;
+  width: 32px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 1024px) {
+  .carousel-container {
+    max-width: 100%;
+  }
+
+  .carousel-wrapper {
+    height: 500px;
+  }
+
+  .cup-item-prev {
+    transform: translateX(calc(-50% - 280px)) scale(0.65);
+  }
+
+  .cup-item-next {
+    transform: translateX(calc(-50% + 280px)) scale(0.65);
+  }
+  
+
+  .carousel-nav-left {
+    left: 10px;
+  }
+
+  .carousel-nav-right {
+    right: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .carousel-wrapper {
+    height: 400px;
+  }
+
+  .cup-item-current .cup-image {
+    max-width: 280px;
+  }
+
+  .cup-item-prev {
+    transform: translateX(calc(-50% - 200px)) scale(0.6);
+  }
+
+  .cup-item-next {
+    transform: translateX(calc(-50% + 200px)) scale(0.6);
+  }
+  
+
+  .cup-item-prev .cup-image,
+  .cup-item-next .cup-image {
+    max-width: 180px;
+  }
+
+  .carousel-nav {
+    width: 40px;
+    height: 40px;
+  }
+
+  .carousel-nav-left {
+    left: 5px;
+  }
+
+  .carousel-nav-right {
+    right: 5px;
+  }
+}
